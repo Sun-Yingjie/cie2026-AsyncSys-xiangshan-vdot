@@ -1,0 +1,35 @@
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version V-2023.12-SP1_Full64; Runtime version V-2023.12-SP1_Full64;  Nov 29 02:01 2026
+ram image:/team/asc/sun.yingjie/Desktop/vdot/xs-env/nexus-am/apps/vroofline_hpm/out/vroofline_diff.bin
+diff-test ref so:/team/asc/sun.yingjie/Desktop/vdot/xs-env/NEMU/build/riscv64-nemu-interpreter-so
+Core  x's Commit SHA is: 4fb452589b, dirty: 1
+simv compiled at Oct 27 2026, 21:10:35
+Using simulated 8386560MB RAM
+The image is /team/asc/sun.yingjie/Desktop/vdot/xs-env/nexus-am/apps/vroofline_hpm/out/vroofline_diff.bin
+Using simulated 1048576B flash
+The reference model is /team/asc/sun.yingjie/Desktop/vdot/xs-env/NEMU/build/riscv64-nemu-interpreter-so
+The first instruction of core 0 has commited. Difftest enabled. 
+HPM,ROOF_L1D_2KB,cyc=329,inst=106,uop=0,ipc=0.32,macs=0,bytes=2048,OI=0.00,MAC_c=0.00,BW_c=6.22,fe=0,be=0,ex=0,ld=0,vf_enq=0,vf_full=0,l1ld=0,l1ms=0
+HPM,ROOF_COMP_RVV_VERT,cyc=191,inst=141,uop=0,ipc=0.73,macs=512,bytes=1,OI=512.00,MAC_c=2.68,BW_c=0.00,fe=0,be=0,ex=0,ld=0,vf_enq=0,vf_full=0,l1ld=0,l1ms=0
+HPM,ROOF_COMP_VQDOT_I8,cyc=177,inst=60,uop=0,ipc=0.33,macs=2048,bytes=1,OI=2048.00,MAC_c=11.57,BW_c=0.00,fe=0,be=0,ex=0,ld=0,vf_enq=0,vf_full=0,l1ld=0,l1ms=0
+HPM,ROOF_COMP_VQDOT_I4,cyc=114,inst=60,uop=0,ipc=0.52,macs=2048,bytes=1,OI=2048.00,MAC_c=17.96,BW_c=0.00,fe=0,be=0,ex=0,ld=0,vf_enq=0,vf_full=0,l1ld=0,l1ms=0
+HPM,DECODE_GEMV_RVV_VERT,cyc=641,inst=520,uop=0,ipc=0.81,macs=1024,bytes=1152,OI=0.88,MAC_c=1.59,BW_c=1.79,fe=0,be=0,ex=0,ld=0,vf_enq=0,vf_full=0,l1ld=0,l1ms=0
+HPM,DECODE_GEMV_VQDOT_M1,cyc=502,inst=566,uop=0,ipc=1.12,macs=1024,bytes=1152,OI=0.88,MAC_c=2.03,BW_c=2.29,fe=0,be=0,ex=0,ld=0,vf_enq=0,vf_full=0,l1ld=0,l1ms=0
+HPM,DECODE_GEMV_VQDOT_M4,cyc=207,inst=119,uop=0,ipc=0.57,macs=1024,bytes=1152,OI=0.88,MAC_c=4.94,BW_c=5.56,fe=0,be=0,ex=0,ld=0,vf_enq=0,vf_full=0,l1ld=0,l1ms=0
+HPM,DECODE_GEMV_VQDOT_I4,cyc=205,inst=138,uop=0,ipc=0.67,macs=1024,bytes=576,OI=1.77,MAC_c=4.99,BW_c=2.80,fe=0,be=0,ex=0,ld=0,vf_enq=0,vf_full=0,l1ld=0,l1ms=0
+HPM,PREFILL_B4_RVV_VERT,cyc=2582,inst=2117,uop=0,ipc=0.81,macs=4096,bytes=1536,OI=2.66,MAC_c=1.58,BW_c=0.59,fe=0,be=0,ex=0,ld=0,vf_enq=0,vf_full=0,l1ld=0,l1ms=0
+HPM,PREFILL_B4_VQDOT_M4,cyc=608,inst=349,uop=0,ipc=0.57,macs=4096,bytes=1536,OI=2.66,MAC_c=6.73,BW_c=2.52,fe=0,be=0,ex=0,ld=0,vf_enq=0,vf_full=0,l1ld=0,l1ms=0
+HPM,PREFILL_B4_VQDOT_I4,cyc=325,inst=343,uop=0,ipc=1.05,macs=4096,bytes=768,OI=5.33,MAC_c=12.60,BW_c=2.36,fe=0,be=0,ex=0,ld=0,vf_enq=0,vf_full=0,l1ld=0,l1ms=0
+HPM,TRANSFORMER_RVV_VERT,cyc=9450,inst=8044,uop=0,ipc=0.85,macs=8192,bytes=8512,OI=0.96,MAC_c=0.86,BW_c=0.90,fe=0,be=0,ex=0,ld=0,vf_enq=0,vf_full=0,l1ld=0,l1ms=0
+HPM,TRANSFORMER_VQDOT_M4,cyc=3854,inst=4073,uop=0,ipc=1.05,macs=8192,bytes=8512,OI=0.96,MAC_c=2.12,BW_c=2.20,fe=0,be=0,ex=0,ld=0,vf_enq=0,vf_full=0,l1ld=0,l1ms=0
+VROOFLINE_HPM ALL PASS (bit-exact vs Strong Vertical RVV & INT4 Ref)
+Core 0: [32mHIT GOOD TRAP at pc = 0x80001122
+[0m[35mCore-0 instrCnt = 136,697, cycleCnt = 295,053, IPC = 0.463296
+[0mDIFFTEST WORKLOAD DONE at cycle               295060
+$finish called from file "/team/asc/sun.yingjie/Desktop/vdot/xs-env/XiangShan/difftest/src/test/vsrc/vcs/DifftestEndpoint.sv", line 400.
+$finish at simulation time               590221
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 590221 ns
+CPU Time:   1002.340 seconds;       Data structure size:  48.3Mb
+Sun Nov 29 02:18:29 2026

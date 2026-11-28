@@ -1,0 +1,33 @@
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version V-2023.12-SP1_Full64; Runtime version V-2023.12-SP1_Full64;  Nov 29 02:01 2026
+ram image:/team/asc/sun.yingjie/Desktop/vdot/xs-env/nexus-am/apps/vroofline_hpm/out/vroofline_hpm_on.bin
+disable diff-test
+Core  x's Commit SHA is: 4fb452589b, dirty: 1
+simv compiled at Oct 27 2026, 21:10:35
+Using simulated 8386560MB RAM
+The image is /team/asc/sun.yingjie/Desktop/vdot/xs-env/nexus-am/apps/vroofline_hpm/out/vroofline_hpm_on.bin
+Using simulated 1048576B flash
+HPM,ROOF_L1D_2KB,cyc=357,inst=121,uop=121,ipc=0.33,macs=0,bytes=2048,OI=0.00,MAC_c=0.00,BW_c=5.73,fe=43,be=240,ex=348,ld=0,vf_enq=0,vf_full=358,l1ld=130,l1ms=0
+HPM,ROOF_COMP_RVV_VERT,cyc=208,inst=163,uop=163,ipc=0.78,macs=512,bytes=1,OI=512.00,MAC_c=2.46,BW_c=0.00,fe=43,be=34,ex=193,ld=0,vf_enq=211,vf_full=152,l1ld=0,l1ms=0
+HPM,ROOF_COMP_VQDOT_I8,cyc=193,inst=82,uop=82,ipc=0.42,macs=2048,bytes=1,OI=2048.00,MAC_c=10.61,BW_c=0.00,fe=37,be=89,ex=187,ld=0,vf_enq=150,vf_full=142,l1ld=0,l1ms=0
+HPM,ROOF_COMP_VQDOT_I4,cyc=130,inst=82,uop=82,ipc=0.63,macs=2048,bytes=1,OI=2048.00,MAC_c=15.75,BW_c=0.00,fe=46,be=18,ex=124,ld=0,vf_enq=78,vf_full=113,l1ld=0,l1ms=0
+HPM,DECODE_GEMV_RVV_VERT,cyc=662,inst=542,uop=463,ipc=0.81,macs=1024,bytes=1152,OI=0.88,MAC_c=1.54,BW_c=1.74,fe=77,be=182,ex=613,ld=0,vf_enq=558,vf_full=372,l1ld=80,l1ms=0
+HPM,DECODE_GEMV_VQDOT_M1,cyc=506,inst=585,uop=476,ipc=1.15,macs=1024,bytes=1152,OI=0.88,MAC_c=2.02,BW_c=2.27,fe=176,be=25,ex=468,ld=0,vf_enq=134,vf_full=507,l1ld=128,l1ms=0
+HPM,DECODE_GEMV_VQDOT_M4,cyc=212,inst=138,uop=130,ipc=0.65,macs=1024,bytes=1152,OI=0.88,MAC_c=4.83,BW_c=5.43,fe=40,be=89,ex=179,ld=0,vf_enq=132,vf_full=214,l1ld=80,l1ms=0
+HPM,DECODE_GEMV_VQDOT_I4,cyc=189,inst=162,uop=137,ipc=0.85,macs=1024,bytes=576,OI=1.77,MAC_c=5.41,BW_c=3.04,fe=72,be=33,ex=161,ld=0,vf_enq=66,vf_full=189,l1ld=49,l1ms=0
+HPM,PREFILL_B4_RVV_VERT,cyc=2554,inst=2115,uop=1790,ipc=0.82,macs=4096,bytes=1536,OI=2.66,MAC_c=1.60,BW_c=0.60,fe=247,be=736,ex=2360,ld=0,vf_enq=2222,vf_full=1365,l1ld=320,l1ms=0
+HPM,PREFILL_B4_VQDOT_M4,cyc=617,inst=368,uop=324,ipc=0.59,macs=4096,bytes=1536,OI=2.66,MAC_c=6.63,BW_c=2.48,fe=35,be=357,ex=579,ld=0,vf_enq=540,vf_full=358,l1ld=129,l1ms=0
+HPM,PREFILL_B4_VQDOT_I4,cyc=335,inst=362,uop=318,ipc=1.08,macs=4096,bytes=768,OI=5.33,MAC_c=12.22,BW_c=2.29,fe=43,be=74,ex=280,ld=0,vf_enq=273,vf_full=263,l1ld=98,l1ms=0
+HPM,TRANSFORMER_RVV_VERT,cyc=9532,inst=8074,uop=6388,ipc=0.84,macs=8192,bytes=8512,OI=0.96,MAC_c=0.85,BW_c=0.89,fe=2574,be=2492,ex=8808,ld=2,vf_enq=5399,vf_full=6582,l1ld=1019,l1ms=0
+HPM,TRANSFORMER_VQDOT_M4,cyc=3999,inst=4103,uop=3071,ipc=1.02,macs=8192,bytes=8512,OI=0.96,MAC_c=2.04,BW_c=2.12,fe=1341,be=1005,ex=3400,ld=30,vf_enq=1118,vf_full=3989,l1ld=1056,l1ms=32
+VROOFLINE_HPM ALL PASS (bit-exact vs Strong Vertical RVV & INT4 Ref)
+Core 0: [32mHIT GOOD TRAP at pc = 0x800011aa
+[0m[35mCore-0 instrCnt = 143,083, cycleCnt = 309,174, IPC = 0.462791
+[0mDIFFTEST WORKLOAD DONE at cycle               309181
+$finish called from file "/team/asc/sun.yingjie/Desktop/vdot/xs-env/XiangShan/difftest/src/test/vsrc/vcs/DifftestEndpoint.sv", line 400.
+$finish at simulation time               618463
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 618463 ns
+CPU Time:   1038.030 seconds;       Data structure size:  48.3Mb
+Sun Nov 29 02:19:04 2026

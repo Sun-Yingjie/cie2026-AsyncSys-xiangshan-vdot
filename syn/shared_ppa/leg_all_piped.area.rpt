@@ -1,0 +1,44 @@
+ 
+****************************************
+Report : area
+Design : VDot64b
+Version: V-2023.12-SP3
+Date   : Sun Nov 29 00:47:39 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    scc018ug_uhd_rvt_tt_v1p8_25c_ccs (File: /mnt/shared/pdk/SMIC/0.18um/db/scc018ug_uhd_rvt_tt_v1p8_25c_ccs.db)
+
+Number of ports:                          271
+Number of nets:                          8293
+Number of cells:                         6973
+Number of combinational cells:           6706
+Number of sequential cells:               267
+Number of macros/black boxes:               0
+Number of buf/inv:                        926
+Number of references:                     111
+
+Combinational area:             113422.850024
+Buf/Inv area:                     5443.468973
+Noncombinational area:           10982.898952
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:                124405.748976
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area              Local cell area
+                                  --------------------  ------------------------------- 
+Hierarchical cell                 Absolute     Percent  Combi-       Noncombi-   Black-
+                                  Total        Total    national     national    boxes   Design
+--------------------------------  -----------  -------  -----------  ----------  ------  ---------
+VDot64b                           124405.7490    100.0  113422.8500  10982.8990  0.0000  VDot64b
+--------------------------------  -----------  -------  -----------  ----------  ------  ---------
+Total                                                   113422.8500  10982.8990  0.0000
+
+1

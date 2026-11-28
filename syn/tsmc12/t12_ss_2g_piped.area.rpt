@@ -1,0 +1,45 @@
+ 
+****************************************
+Report : area
+Design : VDot64b
+Version: V-2023.12-SP3
+Date   : Sun Nov 29 02:15:43 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    tcbn12ffcplusbwp20p90cpdssgnp0p72v125c (File: /mnt/TSMC12_rw/12nm_dclib/tcbn12ffcplusbwp20p90cpd_100c/tcbn12ffcplusbwp20p90cpdssgnp0p72v125c.db)
+    tcbn12ffcplusbwp20p90cpdlvtssgnp0p72v125c (File: /mnt/TSMC12_rw/12nm_dclib/tcbn12ffcplusbwp20p90cpdlvt_100c/tcbn12ffcplusbwp20p90cpdlvtssgnp0p72v125c.db)
+
+Number of ports:                          271
+Number of nets:                         14780
+Number of cells:                        14153
+Number of combinational cells:          13886
+Number of sequential cells:               267
+Number of macros/black boxes:               0
+Number of buf/inv:                       2514
+Number of references:                     402
+
+Combinational area:               5766.422443
+Buf/Inv area:                      400.723206
+Noncombinational area:             238.308481
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                  6004.730924
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area          Local cell area
+                                  ------------------  ---------------------------- 
+Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
+                                  Total      Total    national   national   boxes   Design
+--------------------------------  ---------  -------  ---------  ---------  ------  ---------
+VDot64b                           6004.7309    100.0  5766.4224   238.3085  0.0000  VDot64b
+--------------------------------  ---------  -------  ---------  ---------  ------  ---------
+Total                                                 5766.4224   238.3085  0.0000
+
+1

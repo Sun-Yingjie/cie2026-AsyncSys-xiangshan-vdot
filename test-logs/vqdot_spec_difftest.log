@@ -1,0 +1,30 @@
+Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detected on the machine. To enable $save functionality, ASLR will be switched off and simv re-executed.
+Please use '-no_save' simv switch to avoid re-execution or '-suppress=ASLR_DETECTED_INFO' to suppress this message.
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version V-2023.12-SP1_Full64; Runtime version V-2023.12-SP1_Full64;  Nov 29 00:32 2026
+ram image:/team/asc/sun.yingjie/Desktop/vdot/xs-env/nexus-am/apps/vqdot_spec/build/vqdot_spec-riscv64-xs.bin
+diff-test ref so:/team/asc/sun.yingjie/Desktop/vdot/xs-env/NEMU/build/riscv64-nemu-interpreter-so
+Core  x's Commit SHA is: 4fb452589b, dirty: 1
+simv compiled at Oct 27 2026, 21:10:35
+Using simulated 8386560MB RAM
+The image is /team/asc/sun.yingjie/Desktop/vdot/xs-env/nexus-am/apps/vqdot_spec/build/vqdot_spec-riscv64-xs.bin
+Using simulated 1048576B flash
+The reference model is /team/asc/sun.yingjie/Desktop/vdot/xs-env/NEMU/build/riscv64-nemu-interpreter-so
+The first instruction of core 0 has commited. Difftest enabled. 
+[PASS] Masked vm=0 INT8 (36 cases: mu/ma x SS/UU/SU x 6 masks)
+[PASS] Masked vm=0 INT4 (30 cases: mu/ma x SS/UU/SU x 5 masks)
+[PASS] Masked vm=0 INT16 (24 cases: mu/ma x SS/UU/SU x 4 masks)
+[PASS] Partial vl & Tail policy tu/ta (18 cases incl. vl=0)
+[PASS] LMUL=m4 & m8 across INT8/INT4/INT16 + combo(m4+vm=0+vl=11+tu/mu) (10 cases)
+[PASS] Register aliasing (vd==vs1, vd==vs2, vs1==vs2, vd==vs1==vs2) (4 cases)
+VQDOT_RVV_SPEC SUMMARY: 122 cases, 0 fails
+Core 0: [32mHIT GOOD TRAP at pc = 0x800016be
+[0m[35mCore-0 instrCnt = 76,404, cycleCnt = 115,072, IPC = 0.663967
+[0mDIFFTEST WORKLOAD DONE at cycle               115079
+$finish called from file "/team/asc/sun.yingjie/Desktop/vdot/xs-env/XiangShan/difftest/src/test/vsrc/vcs/DifftestEndpoint.sv", line 400.
+$finish at simulation time               230259
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 230259 ns
+CPU Time:    500.730 seconds;       Data structure size:  48.3Mb
+Sun Nov 29 00:40:38 2026

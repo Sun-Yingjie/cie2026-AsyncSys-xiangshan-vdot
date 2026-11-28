@@ -1,0 +1,45 @@
+ 
+****************************************
+Report : area
+Design : VIMac64b
+Version: V-2023.12-SP3
+Date   : Sun Nov 29 02:18:52 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    tcbn12ffcplusbwp20p90cpdssgnp0p72v125c (File: /mnt/TSMC12_rw/12nm_dclib/tcbn12ffcplusbwp20p90cpd_100c/tcbn12ffcplusbwp20p90cpdssgnp0p72v125c.db)
+    tcbn12ffcplusbwp20p90cpdlvtssgnp0p72v125c (File: /mnt/TSMC12_rw/12nm_dclib/tcbn12ffcplusbwp20p90cpdlvt_100c/tcbn12ffcplusbwp20p90cpdlvtssgnp0p72v125c.db)
+
+Number of ports:                          288
+Number of nets:                         26325
+Number of cells:                        25888
+Number of combinational cells:          25051
+Number of sequential cells:               837
+Number of macros/black boxes:               0
+Number of buf/inv:                       4003
+Number of references:                     473
+
+Combinational area:               7664.284926
+Buf/Inv area:                      486.777601
+Noncombinational area:             756.708487
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                  8420.993413
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area          Local cell area
+                                  ------------------  ---------------------------- 
+Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
+                                  Total      Total    national   national   boxes   Design
+--------------------------------  ---------  -------  ---------  ---------  ------  ---------
+VIMac64b                          8420.9934    100.0  7664.2849   756.7085  0.0000  VIMac64b
+--------------------------------  ---------  -------  ---------  ---------  ------  ---------
+Total                                                 7664.2849   756.7085  0.0000
+
+1

@@ -1,0 +1,187 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 3
+Design : VDot64b
+Version: V-2023.12-SP3
+Date   : Sun Nov 29 00:50:39 2026
+****************************************
+
+Operating Conditions: tt_v1p8_25c   Library: scc018ug_uhd_rvt_tt_v1p8_25c_ccs
+Wire Load Model Mode: top
+
+  Startpoint: io_vs1[37] (input port clocked by clk)
+  Endpoint: s1_reg[51] (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  input external delay                     0.30       0.30 f
+  io_vs1[37] (in)                          0.00       0.30 f
+  U4688/ZN (NAND2XBUHDV2)                  0.09       0.39 f
+  U4582/ZN (NAND2UHDV3)                    0.11       0.50 r
+  U687/ZN (NAND2XBUHDV4)                   0.13       0.63 r
+  U3170/ZN (NAND4UHDV2)                    0.09       0.72 f
+  U3169/ZN (NAND2XBUHDV2)                  0.07       0.79 r
+  U2092/ZN (CLKNAND2UHDV2)                 0.07       0.86 f
+  U2091/Z (AO21BUHDV1)                     0.15       1.01 f
+  U3289/ZN (OAI21UHDV0P7)                  0.12       1.13 r
+  U3179/ZN (NAND2UHDV1)                    0.10       1.23 f
+  U3177/ZN (NAND2UHDV2)                    0.09       1.32 r
+  U2384/ZN (INUHDV2)                       0.03       1.35 f
+  U2382/ZN (CLKNAND2UHDV2)                 0.05       1.40 r
+  U2381/ZN (NAND2UHDV3)                    0.07       1.47 f
+  U4473/ZN (AOI21UHDV2)                    0.12       1.59 r
+  U2468/ZN (OAI21UHDV2)                    0.07       1.65 f
+  U2780/Z (XOR2UHDV2)                      0.12       1.77 f
+  U2778/ZN (OAI21UHDV2)                    0.13       1.90 r
+  U3097/ZN (NAND2UHDV2)                    0.06       1.96 f
+  U3096/ZN (OAI21UHDV1)                    0.07       2.03 r
+  U2777/Z (AO21BUHDV2)                     0.08       2.10 f
+  U2464/ZN (OAI21UHDV1)                    0.12       2.22 r
+  U3357/ZN (NAND2UHDV1)                    0.09       2.31 f
+  U2270/ZN (NOR2UHDV3)                     0.14       2.45 r
+  U4469/ZN (OAI21UHDV2)                    0.06       2.51 f
+  U3972/ZN (AOI21UHDV3)                    0.13       2.64 r
+  U4447/ZN (CLKNAND2UHDV8)                 0.11       2.75 f
+  U3079/ZN (NAND2UHDV2)                    0.08       2.83 r
+  U3078/ZN (NAND2UHDV2)                    0.04       2.88 f
+  U3077/ZN (OAI211UHDV2)                   0.07       2.95 r
+  U4470/Z (AO21BUHDV1)                     0.05       3.00 f
+  s1_reg[51]/D (DQUHDV3)                   0.00       3.00 f
+  data arrival time                                   3.00
+
+  clock clk (rise edge)                    2.00       2.00
+  clock network delay (ideal)              0.00       2.00
+  clock uncertainty                       -0.10       1.90
+  s1_reg[51]/CK (DQUHDV3)                  0.00       1.90 r
+  library setup time                      -0.10       1.80
+  data required time                                  1.80
+  -----------------------------------------------------------
+  data required time                                  1.80
+  data arrival time                                  -3.00
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -1.20
+
+
+  Startpoint: io_vs1[37] (input port clocked by clk)
+  Endpoint: s1_reg[54] (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  input external delay                     0.30       0.30 f
+  io_vs1[37] (in)                          0.00       0.30 f
+  U4688/ZN (NAND2XBUHDV2)                  0.09       0.39 f
+  U4582/ZN (NAND2UHDV3)                    0.11       0.50 r
+  U687/ZN (NAND2XBUHDV4)                   0.13       0.63 r
+  U3170/ZN (NAND4UHDV2)                    0.09       0.72 f
+  U3169/ZN (NAND2XBUHDV2)                  0.07       0.79 r
+  U2092/ZN (CLKNAND2UHDV2)                 0.07       0.86 f
+  U2091/Z (AO21BUHDV1)                     0.15       1.01 f
+  U3289/ZN (OAI21UHDV0P7)                  0.12       1.13 r
+  U3179/ZN (NAND2UHDV1)                    0.10       1.23 f
+  U3177/ZN (NAND2UHDV2)                    0.09       1.32 r
+  U2384/ZN (INUHDV2)                       0.03       1.35 f
+  U2382/ZN (CLKNAND2UHDV2)                 0.05       1.40 r
+  U2381/ZN (NAND2UHDV3)                    0.07       1.47 f
+  U4473/ZN (AOI21UHDV2)                    0.12       1.59 r
+  U2468/ZN (OAI21UHDV2)                    0.07       1.65 f
+  U2780/Z (XOR2UHDV2)                      0.12       1.77 f
+  U2778/ZN (OAI21UHDV2)                    0.13       1.90 r
+  U3097/ZN (NAND2UHDV2)                    0.06       1.96 f
+  U3096/ZN (OAI21UHDV1)                    0.07       2.03 r
+  U2777/Z (AO21BUHDV2)                     0.08       2.10 f
+  U2464/ZN (OAI21UHDV1)                    0.12       2.22 r
+  U3357/ZN (NAND2UHDV1)                    0.09       2.31 f
+  U2270/ZN (NOR2UHDV3)                     0.14       2.45 r
+  U4469/ZN (OAI21UHDV2)                    0.06       2.51 f
+  U3972/ZN (AOI21UHDV3)                    0.13       2.64 r
+  U4447/ZN (CLKNAND2UHDV8)                 0.11       2.75 f
+  U170/ZN (NAND2UHDV1)                     0.08       2.83 r
+  U2114/ZN (NAND3UHDV2)                    0.07       2.90 f
+  U2112/ZN (NAND3UHDV2)                    0.06       2.96 r
+  U2508/Z (AO21BUHDV1)                     0.04       3.00 f
+  s1_reg[54]/D (DQUHDV3)                   0.00       3.00 f
+  data arrival time                                   3.00
+
+  clock clk (rise edge)                    2.00       2.00
+  clock network delay (ideal)              0.00       2.00
+  clock uncertainty                       -0.10       1.90
+  s1_reg[54]/CK (DQUHDV3)                  0.00       1.90 r
+  library setup time                      -0.10       1.80
+  data required time                                  1.80
+  -----------------------------------------------------------
+  data required time                                  1.80
+  data arrival time                                  -3.00
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -1.20
+
+
+  Startpoint: io_vs1[37] (input port clocked by clk)
+  Endpoint: s1_reg[62] (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  input external delay                     0.30       0.30 f
+  io_vs1[37] (in)                          0.00       0.30 f
+  U4688/ZN (NAND2XBUHDV2)                  0.09       0.39 f
+  U4582/ZN (NAND2UHDV3)                    0.11       0.50 r
+  U687/ZN (NAND2XBUHDV4)                   0.13       0.63 r
+  U3170/ZN (NAND4UHDV2)                    0.09       0.72 f
+  U3169/ZN (NAND2XBUHDV2)                  0.07       0.79 r
+  U2092/ZN (CLKNAND2UHDV2)                 0.07       0.86 f
+  U2090/ZN (XNOR2UHDV2)                    0.09       0.94 f
+  U3172/Z (XOR2UHDV2)                      0.12       1.06 f
+  U2212/ZN (OAI21UHDV2)                    0.07       1.13 r
+  U2211/ZN (CLKNAND2UHDV2)                 0.06       1.20 f
+  U2207/ZN (NAND2XBUHDV2)                  0.13       1.32 f
+  U2928/ZN (NAND2UHDV2)                    0.05       1.38 r
+  U4151/ZN (NAND2UHDV2)                    0.07       1.45 f
+  U3529/ZN (AOI2XB1UHDV4)                  0.13       1.58 r
+  U2042/Z (XOR2UHDV2)                      0.14       1.71 r
+  U4140/Z (XOR2UHDV2)                      0.13       1.84 r
+  U4127/Z (XOR2UHDV2)                      0.12       1.96 r
+  U2630/Z (XOR2UHDV2)                      0.17       2.13 r
+  U3414/Z (XOR2UHDV2)                      0.12       2.24 r
+  U3466/ZN (NOR2UHDV2)                     0.04       2.29 f
+  U190/ZN (INUHDV2)                        0.05       2.34 r
+  U4092/ZN (NAND2UHDV2)                    0.05       2.39 f
+  U4292/ZN (OAI21UHDV3)                    0.13       2.51 r
+  U3660/ZN (NAND2UHDV3)                    0.05       2.57 f
+  U3659/ZN (NAND2XBUHDV4)                  0.06       2.62 r
+  U2614/ZN (NAND2UHDV4)                    0.05       2.68 f
+  U4447/ZN (CLKNAND2UHDV8)                 0.09       2.77 r
+  U2999/ZN (NAND2UHDV2)                    0.05       2.82 f
+  U2998/ZN (NAND2UHDV1)                    0.07       2.90 r
+  U2997/ZN (OAI211UHDV2)                   0.06       2.95 f
+  U4476/Z (AO21BUHDV1)                     0.06       3.01 r
+  s1_reg[62]/D (DQUHDV3)                   0.00       3.01 r
+  data arrival time                                   3.01
+
+  clock clk (rise edge)                    2.00       2.00
+  clock network delay (ideal)              0.00       2.00
+  clock uncertainty                       -0.10       1.90
+  s1_reg[62]/CK (DQUHDV3)                  0.00       1.90 r
+  library setup time                      -0.09       1.81
+  data required time                                  1.81
+  -----------------------------------------------------------
+  data required time                                  1.81
+  data arrival time                                  -3.01
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -1.20
+
+
+1

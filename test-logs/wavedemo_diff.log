@@ -1,0 +1,23 @@
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version V-2023.12-SP1_Full64; Runtime version V-2023.12-SP1_Full64;  Nov 29 01:52 2026
+ram image:/team/asc/sun.yingjie/Desktop/vdot/xs-env/nexus-am/apps/vqdot_wavedemo/build/vqdot_wavedemo-riscv64-xs.bin
+diff-test ref so:/team/asc/sun.yingjie/Desktop/vdot/xs-env/NEMU/build/riscv64-nemu-interpreter-so
+Core  x's Commit SHA is: 4fb452589b, dirty: 1
+simv compiled at Oct 27 2026, 21:10:35
+Using simulated 8386560MB RAM
+The image is /team/asc/sun.yingjie/Desktop/vdot/xs-env/nexus-am/apps/vqdot_wavedemo/build/vqdot_wavedemo-riscv64-xs.bin
+Using simulated 1048576B flash
+The reference model is /team/asc/sun.yingjie/Desktop/vdot/xs-env/NEMU/build/riscv64-nemu-interpreter-so
+The first instruction of core 0 has commited. Difftest enabled. 
+WAVEDEMO cycles=27 chain=[50,36,78,-56] mask=[60,36,90,-56] i4[0]=3 i16[0]=1446396
+WAVEDEMO PASS
+Core 0: [32mHIT GOOD TRAP at pc = 0x80000286
+[0m[35mCore-0 instrCnt = 4,526, cycleCnt = 13,476, IPC = 0.335856
+[0mDIFFTEST WORKLOAD DONE at cycle                13483
+$finish called from file "/team/asc/sun.yingjie/Desktop/vdot/xs-env/XiangShan/difftest/src/test/vsrc/vcs/DifftestEndpoint.sv", line 400.
+$finish at simulation time                27067
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 27067 ns
+CPU Time:     32.310 seconds;       Data structure size:  48.3Mb
+Sun Nov 29 01:52:45 2026

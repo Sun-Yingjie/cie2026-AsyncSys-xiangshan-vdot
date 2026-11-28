@@ -1,0 +1,32 @@
+Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detected on the machine. To enable $save functionality, ASLR will be switched off and simv re-executed.
+Please use '-no_save' simv switch to avoid re-execution or '-suppress=ASLR_DETECTED_INFO' to suppress this message.
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version V-2023.12-SP1_Full64; Runtime version V-2023.12-SP1_Full64;  Nov 29 00:50 2026
+ram image:/team/asc/sun.yingjie/Desktop/vdot/xs-env/nexus-am/apps/vllm_quant/build/vllm_quant-riscv64-xs.bin
+diff-test ref so:/team/asc/sun.yingjie/Desktop/vdot/xs-env/NEMU/build/riscv64-nemu-interpreter-so
+Core  x's Commit SHA is: 4fb452589b, dirty: 1
+simv compiled at Oct 27 2026, 21:10:35
+Using simulated 8386560MB RAM
+The image is /team/asc/sun.yingjie/Desktop/vdot/xs-env/nexus-am/apps/vllm_quant/build/vllm_quant-riscv64-xs.bin
+Using simulated 1048576B flash
+The reference model is /team/asc/sun.yingjie/Desktop/vdot/xs-env/NEMU/build/riscv64-nemu-interpreter-so
+The first instruction of core 0 has commited. Difftest enabled. 
+=== GGML Q8_0 Block-Quantized GEMV (M=16, block=32) ===
+Q8_0 M=16 K=32: scalar=2340 rvv=1155 vqdot_m1=332 vqdot_m4=176 | vsRVV(m1)=3.47x vsRVV(m4)=6.56x vsScalar(m4)=13.29x
+Q8_0 M=16 K=64: scalar=4944 rvv=2229 vqdot_m1=556 vqdot_m4=234 | vsRVV(m1)=4.00x vsRVV(m4)=9.52x vsScalar(m4)=21.12x
+Q8_0 M=16 K=128: scalar=9440 rvv=4461 vqdot_m1=975 vqdot_m4=376 | vsRVV(m1)=4.57x vsRVV(m4)=11.86x vsScalar(m4)=25.10x
+=== GGML Q4_0 Block-Quantized GEMV (M=16, block=32, SEW=16) ===
+Q4_0 M=16 K=32: scalar=2700 rvv=413 vqdot_m2=137 | vsRVV=3.01x vsScalar=19.70x
+Q4_0 M=16 K=64: scalar=5360 rvv=789 vqdot_m2=212 | vsRVV=3.72x vsScalar=25.28x
+Q4_0 M=16 K=128: scalar=10720 rvv=1519 vqdot_m2=285 | vsRVV=5.32x vsScalar=37.61x
+VLLM_QUANT ALL PASS (bit-exact vs C golden + VCS<->NEMU Difftest)
+Core 0: [32mHIT GOOD TRAP at pc = 0x80000bfa
+[0m[35mCore-0 instrCnt = 252,507, cycleCnt = 227,094, IPC = 1.111905
+[0mDIFFTEST WORKLOAD DONE at cycle               227101
+$finish called from file "/team/asc/sun.yingjie/Desktop/vdot/xs-env/XiangShan/difftest/src/test/vsrc/vcs/DifftestEndpoint.sv", line 400.
+$finish at simulation time               454303
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 454303 ns
+CPU Time:   1239.060 seconds;       Data structure size:  48.3Mb
+Sun Nov 29 01:11:52 2026

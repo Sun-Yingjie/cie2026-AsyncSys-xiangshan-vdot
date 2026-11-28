@@ -1,0 +1,30 @@
+Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detected on the machine. To enable $save functionality, ASLR will be switched off and simv re-executed.
+Please use '-no_save' simv switch to avoid re-execution or '-suppress=ASLR_DETECTED_INFO' to suppress this message.
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version V-2023.12-SP1_Full64; Runtime version V-2023.12-SP1_Full64;  Nov 29 00:51 2026
+ram image:/team/asc/sun.yingjie/Desktop/vdot/xs-env/nexus-am/apps/vqdot_wrap_vert/build/vqdot_wrap_vert-riscv64-xs.bin
+diff-test ref so:/team/asc/sun.yingjie/Desktop/vdot/xs-env/NEMU/build/riscv64-nemu-interpreter-so
+Core  x's Commit SHA is: 4fb452589b, dirty: 1
+simv compiled at Oct 27 2026, 21:10:35
+Using simulated 8386560MB RAM
+The image is /team/asc/sun.yingjie/Desktop/vdot/xs-env/nexus-am/apps/vqdot_wrap_vert/build/vqdot_wrap_vert-riscv64-xs.bin
+Using simulated 1048576B flash
+The reference model is /team/asc/sun.yingjie/Desktop/vdot/xs-env/NEMU/build/riscv64-nemu-interpreter-so
+The first instruction of core 0 has commited. Difftest enabled. 
+[PASS] True Wrapping (INT8/2^32, INT4/2^16, INT16/2^64) & INT16 >32-bit Intermediate Sum (0x1_0000_0000 & 0x3_FFF8_0004)
+=== Fair Comparison vs Strongest Vertical-Accumulation RVV 1.0 (llama.cpp style, ZERO vslide/vrgather) ===
+K=32 | 1D-Dot: RVV_vert=32 vqdot=28 (1.14x) | GEMV(16x32): RVV_vert=450 vqdot_m4=85 (5.29x)
+K=64 | 1D-Dot: RVV_vert=97 vqdot=44 (2.20x) | GEMV(16x64): RVV_vert=658 vqdot_m4=204 (3.22x)
+K=128 | 1D-Dot: RVV_vert=106 vqdot=77 (1.37x) | GEMV(16x128): RVV_vert=1106 vqdot_m4=313 (3.53x)
+K=256 | 1D-Dot: RVV_vert=199 vqdot=119 (1.67x) | GEMV(16x256): RVV_vert=1931 vqdot_m4=663 (2.91x)
+VQDOT_WRAP_VERT ALL PASS
+Core 0: [32mHIT GOOD TRAP at pc = 0x800007c4
+[0m[35mCore-0 instrCnt = 101,065, cycleCnt = 118,569, IPC = 0.852373
+[0mDIFFTEST WORKLOAD DONE at cycle               118576
+$finish called from file "/team/asc/sun.yingjie/Desktop/vdot/xs-env/XiangShan/difftest/src/test/vsrc/vcs/DifftestEndpoint.sv", line 400.
+$finish at simulation time               237253
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 237253 ns
+CPU Time:    533.360 seconds;       Data structure size:  48.3Mb
+Sun Nov 29 01:00:59 2026

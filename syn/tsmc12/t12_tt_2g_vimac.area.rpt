@@ -1,0 +1,45 @@
+ 
+****************************************
+Report : area
+Design : VIMac64b
+Version: V-2023.12-SP3
+Date   : Sun Nov 29 01:58:22 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    tcbn12ffcplusbwp20p90cpdlvttt0p8v25c (File: /mnt/TSMC12_rw/12nm_dclib/tcbn12ffcplusbwp20p90cpdlvt_100c/tcbn12ffcplusbwp20p90cpdlvttt0p8v25c.db)
+    tcbn12ffcplusbwp20p90cpdtt0p8v25c (File: /mnt/TSMC12_rw/12nm_dclib/tcbn12ffcplusbwp20p90cpd_100c/tcbn12ffcplusbwp20p90cpdtt0p8v25c.db)
+
+Number of ports:                          288
+Number of nets:                         26806
+Number of cells:                        26236
+Number of combinational cells:          25399
+Number of sequential cells:               837
+Number of macros/black boxes:               0
+Number of buf/inv:                       3794
+Number of references:                     342
+
+Combinational area:               6892.905720
+Buf/Inv area:                      417.571200
+Noncombinational area:             746.340485
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                  7639.246206
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area          Local cell area
+                                  ------------------  ---------------------------- 
+Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
+                                  Total      Total    national   national   boxes   Design
+--------------------------------  ---------  -------  ---------  ---------  ------  ---------
+VIMac64b                          7639.2462    100.0  6892.9057   746.3405  0.0000  VIMac64b
+--------------------------------  ---------  -------  ---------  ---------  ------  ---------
+Total                                                 6892.9057   746.3405  0.0000
+
+1

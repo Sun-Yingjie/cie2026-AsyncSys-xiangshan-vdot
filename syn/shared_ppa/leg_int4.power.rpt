@@ -1,0 +1,35 @@
+ 
+****************************************
+Report : power
+        -hier
+        -analysis_effort low
+Design : VDot64b
+Version: V-2023.12-SP3
+Date   : Sun Nov 29 00:44:23 2026
+****************************************
+
+
+Library(s) Used:
+
+    scc018ug_uhd_rvt_tt_v1p8_25c_ccs (File: /mnt/shared/pdk/SMIC/0.18um/db/scc018ug_uhd_rvt_tt_v1p8_25c_ccs.db)
+
+
+Operating Conditions: tt_v1p8_25c   Library: scc018ug_uhd_rvt_tt_v1p8_25c_ccs
+Wire Load Model Mode: top
+
+
+Global Operating Voltage = 1.8  
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000pf
+    Time Units = 1ns
+    Dynamic Power Units = 1mW    (derived from V,C,T units)
+    Leakage Power Units = 1uW
+
+
+--------------------------------------------------------------------------------
+                                       Switch   Int      Leak     Total
+Hierarchy                              Power    Power    Power    Power    %
+--------------------------------------------------------------------------------
+VDot64b                                   2.419    8.490 6.72e-02   10.910 100.0
+1

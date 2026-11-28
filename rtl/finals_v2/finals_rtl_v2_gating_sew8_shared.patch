@@ -1,0 +1,65 @@
+--- a/src/main/scala/xiangshan/backend/fu/wrapper/VIMacU.scala
++++ b/src/main/scala/xiangshan/backend/fu/wrapper/VIMacU.scala
+@@ -34,9 +34,11 @@ class VIMacSrcTypeModule extends VecSrcTypeModule {
+   private val vs1Type = Cat(vs1IntType, vsew)
+   private val vdType  = Cat( vdIntType, Mux(widen, vsewX2, vsew))
+ 
+   private val widenIllegal = widen && vsewX2 === VSew.e8
++  private val isVdot = opcode === VimacOpcode.vdot
++  private val vdotSewIllegal = isVdot && (vsew === VSew.e8)
+ 
+-  io.out.illegal := widenIllegal
++  io.out.illegal := widenIllegal || vdotSewIllegal
+   io.out.vs2Type := vs2Type
+   io.out.vs1Type := vs1Type
+   io.out.vdType  := vdType
+@@ -54,6 +56,7 @@ class VIMacU(cfg: FuConfig)(implicit p: Parameters) extends VecPipedFuncUnit(cfg
+   private val opcode  = VimacType.getOpcode(fuOpType)
+   private val format  = VimacType.getFormat(fuOpType)
+   private val widen   = format === VimacType.FMT.VVW
++  private val inIsVdot = opcode === VimacOpcode.vdot
+   private val exchangeVs2Vd = VimacOpcode.overWriteMultiplicand(opcode)
+ 
+   // modules
+@@ -63,8 +66,8 @@ class VIMacU(cfg: FuConfig)(implicit p: Parameters) extends VecPipedFuncUnit(cfg
+   private val oldVdSplit  = Module(new VecDataSplitModule(dataWidth, dataWidthOfDataModule))
+   private val vimacs = Seq.fill(numVecModule)(Module(new VIMac64b))
+-  private val vdots = Seq.fill(numVecModule)(Module(new VDot64b))
++  private val vdots = Seq.fill(numVecModule)(Module(new VDot64bSharedPiped))
+   private val mgu = Module(new Mgu(dataWidth))
+ 
+@@ -101,7 +104,7 @@ class VIMacU(cfg: FuConfig)(implicit p: Parameters) extends VecPipedFuncUnit(cfg
+   vimacs.zipWithIndex.foreach {
+     case (mod, i) =>
+-      mod.io.fire        := io.in.valid
++      mod.io.fire        := io.in.valid && !inIsVdot
+       mod.io.info.vm     := vm
+@@ -113,8 +116,8 @@ class VIMacU(cfg: FuConfig)(implicit p: Parameters) extends VecPipedFuncUnit(cfg
+-      mod.io.vs1         := vs1VecUsed(i)
+-      mod.io.vs2         := Mux(!exchangeVs2Vd, vs2VecUsed(i), oldVdVecUsed(i))
+-      mod.io.oldVd       := Mux(!exchangeVs2Vd, oldVdVecUsed(i), vs2VecUsed(i))
++      mod.io.vs1         := Mux(!inIsVdot, vs1VecUsed(i), 0.U)
++      mod.io.vs2         := Mux(!inIsVdot, Mux(!exchangeVs2Vd, vs2VecUsed(i), oldVdVecUsed(i)), 0.U)
++      mod.io.oldVd       := Mux(!inIsVdot, Mux(!exchangeVs2Vd, oldVdVecUsed(i), vs2VecUsed(i)), 0.U)
+       mod.io.highHalf    := VimacOpcode.highHalf(opcode)
+@@ -130,7 +133,7 @@ class VIMacU(cfg: FuConfig)(implicit p: Parameters) extends VecPipedFuncUnit(cfg
+   vdots.zipWithIndex.foreach {
+     case (mod, i) =>
+-      mod.io.fire        := io.in.valid
++      mod.io.fire        := io.in.valid && inIsVdot
+       mod.io.info.vm     := vm
+@@ -142,9 +145,9 @@ class VIMacU(cfg: FuConfig)(implicit p: Parameters) extends VecPipedFuncUnit(cfg
+-      mod.io.vs1         := vs1VecUsed(i)
+-      mod.io.vs2         := vs2VecUsed(i)
+-      mod.io.oldVd       := oldVdVecUsed(i)
++      mod.io.vs1         := Mux(inIsVdot, vs1VecUsed(i), 0.U)
++      mod.io.vs2         := Mux(inIsVdot, vs2VecUsed(i), 0.U)
++      mod.io.oldVd       := Mux(inIsVdot, oldVdVecUsed(i), 0.U)
+       mod.io.highHalf    := false.B
+@@ -185,5 +188,6 @@ class VIMacU(cfg: FuConfig)(implicit p: Parameters) extends VecPipedFuncUnit(cfg
+   io.out.bits.res.data := mgu.io.out.vd
+   io.out.bits.res.vxsat.get := (outVxsat & mgu.io.out.active).orR
+-  io.out.bits.ctrl.exceptionVec.get(ExceptionNO.illegalInstr) := mgu.io.out.illegal
++  private val outTypeIllegal = RegEnable(RegEnable(typeMod.io.out.illegal, io.in.valid), GatedValidRegNext(io.in.valid))
++  io.out.bits.ctrl.exceptionVec.get(ExceptionNO.illegalInstr) := mgu.io.out.illegal || outTypeIllegal
+ }

@@ -1,0 +1,207 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 3
+Design : VDot64b
+Version: V-2023.12-SP3
+Date   : Sun Nov 29 02:20:15 2026
+****************************************
+
+Operating Conditions: ssgnp0p72v125c   Library: tcbn12ffcplusbwp20p90cpdssgnp0p72v125c
+Wire Load Model Mode: segmented
+
+  Startpoint: io_vs1[35] (input port clocked by clk)
+  Endpoint: s1_reg[62] (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  VDot64b            ZeroWireload          tcbn12ffcplusbwp20p90cpdssgnp0p72v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.08       0.08 r
+  io_vs1[35] (in)                                         0.00       0.08 r
+  U4294/ZN (NR2D16BWP20P90CPDLVT)                         0.01       0.08 f
+  U976/ZN (INVD14BWP20P90CPDLVT)                          0.01       0.09 r
+  U904/ZN (ND2SKND16BWP20P90CPDLVT)                       0.01       0.09 f
+  U3725/ZN (OAI21D4BWP20P90CPDLVT)                        0.01       0.11 r
+  U3453/Z (XOR2D8BWP20P90CPDLVT)                          0.02       0.13 f
+  U3452/ZN (XNR3D4BWP20P90CPDLVT)                         0.05       0.18 r
+  U3527/ZN (NR2SKPD6BWP20P90CPDLVT)                       0.01       0.19 f
+  U3731/ZN (OAI21D4BWP20P90CPDLVT)                        0.01       0.20 r
+  U3567/ZN (ND2OPTPBD4BWP20P90CPDLVT)                     0.01       0.21 f
+  U499/ZN (ND2SKND4BWP20P90CPDLVT)                        0.01       0.22 r
+  U3454/ZN (IAOI21D4BWP20P90CPDLVT)                       0.01       0.23 f
+  U3277/ZN (NR2OPTPBD4BWP20P90CPDLVT)                     0.01       0.24 r
+  U3663/ZN (NR2OPTPBD8BWP20P90CPDLVT)                     0.01       0.25 f
+  U3528/ZN (ND2D4BWP20P90CPDLVT)                          0.01       0.26 r
+  U3623/ZN (IOAI21D4BWP20P90CPDLVT)                       0.01       0.27 f
+  U3622/ZN (XNR3D4BWP20P90CPDLVT)                         0.05       0.32 r
+  U4320/ZN (INVD4BWP20P90CPDLVT)                          0.01       0.33 f
+  U4297/ZN (CKND2D8BWP20P90CPDLVT)                        0.01       0.34 r
+  U281/ZN (ND2D2BWP20P90CPDLVT)                           0.01       0.35 f
+  U3715/Z (XOR2D4BWP20P90CPDLVT)                          0.03       0.37 r
+  U3268/Z (XOR2D8BWP20P90CPDLVT)                          0.02       0.40 f
+  U818/ZN (NR2OPTPBD4BWP20P90CPDLVT)                      0.01       0.40 r
+  U3525/ZN (INVD2BWP20P90CPDLVT)                          0.01       0.41 f
+  U3706/ZN (AOI21D4BWP20P90CPDLVT)                        0.01       0.42 r
+  U4117/ZN (NR3OPTPAD4BWP20P90CPDLVT)                     0.01       0.43 f
+  U3798/ZN (NR2OPTPBD4BWP20P90CPDLVT)                     0.01       0.44 r
+  U3800/ZN (NR2OPTPBD8BWP20P90CPDLVT)                     0.01       0.45 f
+  U901/ZN (OAI21OPTPBD8BWP20P90CPDLVT)                    0.01       0.46 r
+  U4118/ZN (NR2OPTPBD8BWP20P90CPDLVT)                     0.01       0.47 f
+  U3576/ZN (NR2OPTPBD8BWP20P90CPDLVT)                     0.01       0.48 r
+  U3585/ZN (OAI21D1BWP20P90CPDLVT)                        0.02       0.50 f
+  U4436/Z (XOR2D1BWP20P90CPDLVT)                          0.02       0.52 f
+  U4435/ZN (IOAI21D2BWP20P90CPDLVT)                       0.01       0.53 r
+  s1_reg[62]/D (DFQD2BWP20P90CPDLVT)                      0.00       0.53 r
+  data arrival time                                                  0.53
+
+  clock clk (rise edge)                                   0.50       0.50
+  clock network delay (ideal)                             0.00       0.50
+  clock uncertainty                                      -0.03       0.47
+  s1_reg[62]/CP (DFQD2BWP20P90CPDLVT)                     0.00       0.47 r
+  library setup time                                     -0.01       0.46
+  data required time                                                 0.46
+  --------------------------------------------------------------------------
+  data required time                                                 0.46
+  data arrival time                                                 -0.53
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.06
+
+
+  Startpoint: io_vs1[35] (input port clocked by clk)
+  Endpoint: s1_reg[49] (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  VDot64b            ZeroWireload          tcbn12ffcplusbwp20p90cpdssgnp0p72v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.08       0.08 r
+  io_vs1[35] (in)                                         0.00       0.08 r
+  U4294/ZN (NR2D16BWP20P90CPDLVT)                         0.01       0.08 f
+  U976/ZN (INVD14BWP20P90CPDLVT)                          0.01       0.09 r
+  U904/ZN (ND2SKND16BWP20P90CPDLVT)                       0.01       0.09 f
+  U3725/ZN (OAI21D4BWP20P90CPDLVT)                        0.01       0.11 r
+  U3453/Z (XOR2D8BWP20P90CPDLVT)                          0.02       0.13 f
+  U3452/ZN (XNR3D4BWP20P90CPDLVT)                         0.05       0.18 r
+  U3527/ZN (NR2SKPD6BWP20P90CPDLVT)                       0.01       0.19 f
+  U3731/ZN (OAI21D4BWP20P90CPDLVT)                        0.01       0.20 r
+  U3567/ZN (ND2OPTPBD4BWP20P90CPDLVT)                     0.01       0.21 f
+  U499/ZN (ND2SKND4BWP20P90CPDLVT)                        0.01       0.22 r
+  U3454/ZN (IAOI21D4BWP20P90CPDLVT)                       0.01       0.23 f
+  U3277/ZN (NR2OPTPBD4BWP20P90CPDLVT)                     0.01       0.24 r
+  U3663/ZN (NR2OPTPBD8BWP20P90CPDLVT)                     0.01       0.25 f
+  U3528/ZN (ND2D4BWP20P90CPDLVT)                          0.01       0.26 r
+  U3623/ZN (IOAI21D4BWP20P90CPDLVT)                       0.01       0.27 f
+  U3622/ZN (XNR3D4BWP20P90CPDLVT)                         0.05       0.32 r
+  U4320/ZN (INVD4BWP20P90CPDLVT)                          0.01       0.33 f
+  U4297/ZN (CKND2D8BWP20P90CPDLVT)                        0.01       0.34 r
+  U281/ZN (ND2D2BWP20P90CPDLVT)                           0.01       0.35 f
+  U3715/Z (XOR2D4BWP20P90CPDLVT)                          0.03       0.37 r
+  U3268/Z (XOR2D8BWP20P90CPDLVT)                          0.02       0.40 f
+  U818/ZN (NR2OPTPBD4BWP20P90CPDLVT)                      0.01       0.40 r
+  U3525/ZN (INVD2BWP20P90CPDLVT)                          0.01       0.41 f
+  U3706/ZN (AOI21D4BWP20P90CPDLVT)                        0.01       0.42 r
+  U4117/ZN (NR3OPTPAD4BWP20P90CPDLVT)                     0.01       0.43 f
+  U3798/ZN (NR2OPTPBD4BWP20P90CPDLVT)                     0.01       0.44 r
+  U3800/ZN (NR2OPTPBD8BWP20P90CPDLVT)                     0.01       0.45 f
+  U901/ZN (OAI21OPTPBD8BWP20P90CPDLVT)                    0.01       0.46 r
+  U4118/ZN (NR2OPTPBD8BWP20P90CPDLVT)                     0.01       0.47 f
+  U3576/ZN (NR2OPTPBD8BWP20P90CPDLVT)                     0.01       0.48 r
+  U3581/ZN (OAI21D1BWP20P90CPDLVT)                        0.02       0.50 f
+  U4318/Z (XOR2D1BWP20P90CPDLVT)                          0.02       0.52 f
+  U4322/ZN (IOAI21D2BWP20P90CPDLVT)                       0.01       0.53 r
+  s1_reg[49]/D (DFQD1BWP20P90CPDLVT)                      0.00       0.53 r
+  data arrival time                                                  0.53
+
+  clock clk (rise edge)                                   0.50       0.50
+  clock network delay (ideal)                             0.00       0.50
+  clock uncertainty                                      -0.03       0.47
+  s1_reg[49]/CP (DFQD1BWP20P90CPDLVT)                     0.00       0.47 r
+  library setup time                                     -0.01       0.46
+  data required time                                                 0.46
+  --------------------------------------------------------------------------
+  data required time                                                 0.46
+  data arrival time                                                 -0.53
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.06
+
+
+  Startpoint: io_vs1[35] (input port clocked by clk)
+  Endpoint: s1_reg[57] (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  VDot64b            ZeroWireload          tcbn12ffcplusbwp20p90cpdssgnp0p72v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.08       0.08 r
+  io_vs1[35] (in)                                         0.00       0.08 r
+  U4294/ZN (NR2D16BWP20P90CPDLVT)                         0.01       0.08 f
+  U976/ZN (INVD14BWP20P90CPDLVT)                          0.01       0.09 r
+  U904/ZN (ND2SKND16BWP20P90CPDLVT)                       0.01       0.09 f
+  U3725/ZN (OAI21D4BWP20P90CPDLVT)                        0.01       0.11 r
+  U3453/Z (XOR2D8BWP20P90CPDLVT)                          0.02       0.13 f
+  U3452/ZN (XNR3D4BWP20P90CPDLVT)                         0.05       0.18 r
+  U3527/ZN (NR2SKPD6BWP20P90CPDLVT)                       0.01       0.19 f
+  U3731/ZN (OAI21D4BWP20P90CPDLVT)                        0.01       0.20 r
+  U3567/ZN (ND2OPTPBD4BWP20P90CPDLVT)                     0.01       0.21 f
+  U499/ZN (ND2SKND4BWP20P90CPDLVT)                        0.01       0.22 r
+  U3454/ZN (IAOI21D4BWP20P90CPDLVT)                       0.01       0.23 f
+  U3277/ZN (NR2OPTPBD4BWP20P90CPDLVT)                     0.01       0.24 r
+  U3663/ZN (NR2OPTPBD8BWP20P90CPDLVT)                     0.01       0.25 f
+  U3528/ZN (ND2D4BWP20P90CPDLVT)                          0.01       0.26 r
+  U3623/ZN (IOAI21D4BWP20P90CPDLVT)                       0.01       0.27 f
+  U3622/ZN (XNR3D4BWP20P90CPDLVT)                         0.05       0.32 r
+  U4320/ZN (INVD4BWP20P90CPDLVT)                          0.01       0.33 f
+  U4297/ZN (CKND2D8BWP20P90CPDLVT)                        0.01       0.34 r
+  U281/ZN (ND2D2BWP20P90CPDLVT)                           0.01       0.35 f
+  U3715/Z (XOR2D4BWP20P90CPDLVT)                          0.03       0.37 r
+  U3268/Z (XOR2D8BWP20P90CPDLVT)                          0.02       0.40 f
+  U818/ZN (NR2OPTPBD4BWP20P90CPDLVT)                      0.01       0.40 r
+  U3525/ZN (INVD2BWP20P90CPDLVT)                          0.01       0.41 f
+  U3706/ZN (AOI21D4BWP20P90CPDLVT)                        0.01       0.42 r
+  U4117/ZN (NR3OPTPAD4BWP20P90CPDLVT)                     0.01       0.43 f
+  U3798/ZN (NR2OPTPBD4BWP20P90CPDLVT)                     0.01       0.44 r
+  U3800/ZN (NR2OPTPBD8BWP20P90CPDLVT)                     0.01       0.45 f
+  U901/ZN (OAI21OPTPBD8BWP20P90CPDLVT)                    0.01       0.46 r
+  U4118/ZN (NR2OPTPBD8BWP20P90CPDLVT)                     0.01       0.47 f
+  U3576/ZN (NR2OPTPBD8BWP20P90CPDLVT)                     0.01       0.48 r
+  U3588/ZN (OAI21D1BWP20P90CPDLVT)                        0.02       0.50 f
+  U4388/Z (XOR2D1BWP20P90CPDLVT)                          0.02       0.52 f
+  U4392/ZN (IOAI21D2BWP20P90CPDLVT)                       0.01       0.53 r
+  s1_reg[57]/D (DFQD2BWP20P90CPDLVT)                      0.00       0.53 r
+  data arrival time                                                  0.53
+
+  clock clk (rise edge)                                   0.50       0.50
+  clock network delay (ideal)                             0.00       0.50
+  clock uncertainty                                      -0.03       0.47
+  s1_reg[57]/CP (DFQD2BWP20P90CPDLVT)                     0.00       0.47 r
+  library setup time                                     -0.01       0.46
+  data required time                                                 0.46
+  --------------------------------------------------------------------------
+  data required time                                                 0.46
+  data arrival time                                                 -0.53
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.06
+
+
+1
