@@ -1,0 +1,45 @@
+ 
+****************************************
+Report : area
+Design : VDot64b
+Version: V-2023.12-SP3
+Date   : Sun Nov 29 03:04:58 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    tcbn12ffcplusbwp20p90cpdlvttt0p8v25c (File: /mnt/TSMC12_rw/12nm_dclib/tcbn12ffcplusbwp20p90cpdlvt_100c/tcbn12ffcplusbwp20p90cpdlvttt0p8v25c.db)
+    tcbn12ffcplusbwp20p90cpdtt0p8v25c (File: /mnt/TSMC12_rw/12nm_dclib/tcbn12ffcplusbwp20p90cpd_100c/tcbn12ffcplusbwp20p90cpdtt0p8v25c.db)
+
+Number of ports:                          271
+Number of nets:                         11698
+Number of cells:                        10758
+Number of combinational cells:          10359
+Number of sequential cells:               399
+Number of macros/black boxes:               0
+Number of buf/inv:                       1604
+Number of references:                     311
+
+Combinational area:               3045.392685
+Buf/Inv area:                      185.483520
+Noncombinational area:             358.992003
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                  3404.384688
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area          Local cell area
+                                  ------------------  ---------------------------- 
+Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
+                                  Total      Total    national   national   boxes   Design
+--------------------------------  ---------  -------  ---------  ---------  ------  ---------
+VDot64b                           3404.3847    100.0  3045.3927   358.9920  0.0000  VDot64b
+--------------------------------  ---------  -------  ---------  ---------  ------  ---------
+Total                                                 3045.3927   358.9920  0.0000
+
+1

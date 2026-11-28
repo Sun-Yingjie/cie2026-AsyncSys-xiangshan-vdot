@@ -1,0 +1,28 @@
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version V-2023.12-SP1_Full64; Runtime version V-2023.12-SP1_Full64;  Nov 29 02:55 2026
+ram image:/team/asc/sun.yingjie/Desktop/vdot/xs-env/nexus-am/apps/vcache_roofline/out/vcache_diff.bin
+diff-test ref so:/team/asc/sun.yingjie/Desktop/vdot/xs-env/NEMU/build/riscv64-nemu-interpreter-so
+Core  x's Commit SHA is: 4fb452589b, dirty: 1
+simv compiled at Oct 27 2026, 21:10:35
+Using simulated 8386560MB RAM
+The image is /team/asc/sun.yingjie/Desktop/vdot/xs-env/nexus-am/apps/vcache_roofline/out/vcache_diff.bin
+Using simulated 1048576B flash
+The reference model is /team/asc/sun.yingjie/Desktop/vdot/xs-env/NEMU/build/riscv64-nemu-interpreter-so
+The first instruction of core 0 has commited. Difftest enabled. 
+CACHE,ROOF_L1D_8KB,cyc=1170,inst=0,mac=0,B=8192,OI=0.00,MAC_c=0.00,BW_c=7.00,fe=0,be=0,ldst=0,vfq=0,vff=0,l1ld=0,l1ms=0
+CACHE,ROOF_L2_48KB,cyc=9996,inst=0,mac=0,B=49152,OI=0.00,MAC_c=0.00,BW_c=4.91,fe=0,be=0,ldst=0,vfq=0,vff=0,l1ld=0,l1ms=0
+CACHE,IN_L1D_I8_16KB,cyc=2596,inst=0,mac=16384,B=16896,OI=0.96,MAC_c=6.31,BW_c=6.50,fe=0,be=0,ldst=0,vfq=0,vff=0,l1ld=0,l1ms=0
+CACHE,IN_L1D_I4_8KB,cyc=1852,inst=0,mac=16384,B=8448,OI=1.93,MAC_c=8.84,BW_c=4.56,fe=0,be=0,ldst=0,vfq=0,vff=0,l1ld=0,l1ms=0
+CACHE,SPILL_L2_I8_48KB,cyc=11960,inst=0,mac=49152,B=50176,OI=0.97,MAC_c=4.10,BW_c=4.19,fe=0,be=0,ldst=0,vfq=0,vff=0,l1ld=0,l1ms=0
+CACHE,FIT_L1D_I4_24KB,cyc=5971,inst=0,mac=49152,B=25088,OI=1.95,MAC_c=8.23,BW_c=4.20,fe=0,be=0,ldst=0,vfq=0,vff=0,l1ld=0,l1ms=0
+VCACHE_ROOFLINE ALL PASS (bit-exact across 32KB L1D capacity boundary)
+Core 0: [32mHIT GOOD TRAP at pc = 0x800009a8
+[0m[35mCore-0 instrCnt = 76,551, cycleCnt = 202,229, IPC = 0.378536
+[0mDIFFTEST WORKLOAD DONE at cycle               202236
+$finish called from file "/team/asc/sun.yingjie/Desktop/vdot/xs-env/XiangShan/difftest/src/test/vsrc/vcs/DifftestEndpoint.sv", line 400.
+$finish at simulation time               404573
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 404573 ns
+CPU Time:    787.760 seconds;       Data structure size:  48.3Mb
+Sun Nov 29 03:09:16 2026

@@ -1,0 +1,45 @@
+ 
+****************************************
+Report : area
+Design : VDot64b
+Version: V-2023.12-SP3
+Date   : Sun Nov 29 03:04:29 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    tcbn12ffcplusbwp20p90cpdssgnp0p72v125c (File: /mnt/TSMC12_rw/12nm_dclib/tcbn12ffcplusbwp20p90cpd_100c/tcbn12ffcplusbwp20p90cpdssgnp0p72v125c.db)
+    tcbn12ffcplusbwp20p90cpdlvtssgnp0p72v125c (File: /mnt/TSMC12_rw/12nm_dclib/tcbn12ffcplusbwp20p90cpdlvt_100c/tcbn12ffcplusbwp20p90cpdlvtssgnp0p72v125c.db)
+
+Number of ports:                          271
+Number of nets:                          9756
+Number of cells:                         8618
+Number of combinational cells:           8215
+Number of sequential cells:               403
+Number of macros/black boxes:               0
+Number of buf/inv:                       1442
+Number of references:                     272
+
+Combinational area:               2685.778593
+Buf/Inv area:                      169.413120
+Noncombinational area:             363.346563
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                  3049.125156
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area          Local cell area
+                                  ------------------  ---------------------------- 
+Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
+                                  Total      Total    national   national   boxes   Design
+--------------------------------  ---------  -------  ---------  ---------  ------  ---------
+VDot64b                           3049.1252    100.0  2685.7786   363.3466  0.0000  VDot64b
+--------------------------------  ---------  -------  ---------  ---------  ------  ---------
+Total                                                 2685.7786   363.3466  0.0000
+
+1

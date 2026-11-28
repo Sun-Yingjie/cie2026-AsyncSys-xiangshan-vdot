@@ -1,0 +1,60 @@
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+ 
+****************************************
+Report : power
+        -analysis_effort low
+Design : VDot64b
+Version: V-2023.12-SP3
+Date   : Sun Nov 29 03:08:38 2026
+****************************************
+
+
+Library(s) Used:
+
+    tcbn12ffcplusbwp20p90cpdlvttt0p8v25c (File: /mnt/TSMC12_rw/12nm_dclib/tcbn12ffcplusbwp20p90cpdlvt_100c/tcbn12ffcplusbwp20p90cpdlvttt0p8v25c.db)
+    tcbn12ffcplusbwp20p90cpdtt0p8v25c (File: /mnt/TSMC12_rw/12nm_dclib/tcbn12ffcplusbwp20p90cpd_100c/tcbn12ffcplusbwp20p90cpdtt0p8v25c.db)
+
+
+Operating Conditions: tt0p8v25c   Library: tcbn12ffcplusbwp20p90cpdtt0p8v25c
+Wire Load Model Mode: segmented
+
+Design        Wire Load Model            Library
+------------------------------------------------
+VDot64b                ZeroWireload      tcbn12ffcplusbwp20p90cpdtt0p8v25c
+
+
+Global Operating Voltage = 0.8  
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000pf
+    Time Units = 1ns
+    Dynamic Power Units = 1mW    (derived from V,C,T units)
+    Leakage Power Units = 1nW
+
+
+Attributes
+----------
+i - Including register clock pin internal power
+
+
+  Cell Internal Power  = 629.7668 uW  (100%)
+  Net Switching Power  =  42.6153 nW    (0%)
+                         ---------
+Total Dynamic Power    = 629.8094 uW  (100%)
+
+Cell Leakage Power     =  14.6975 uW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
+clock_network      0.6296            0.0000            0.0000            0.6296  (  97.69%)  i
+register       5.5194e-05            0.0000          136.7965        1.9199e-04  (   0.03%)
+sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
+combinational  1.0275e-04        4.2615e-05        1.4561e+04        1.4706e-02  (   2.28%)
+--------------------------------------------------------------------------------------------------
+Total              0.6298 mW     4.2615e-05 mW     1.4697e+04 nW         0.6445 mW
+1

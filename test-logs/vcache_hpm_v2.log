@@ -1,0 +1,26 @@
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version V-2023.12-SP1_Full64; Runtime version V-2023.12-SP1_Full64;  Nov 29 03:07 2026
+ram image:/team/asc/sun.yingjie/Desktop/vdot/xs-env/nexus-am/apps/vcache_hpm_v2/out/vcache_hpm_v2.bin
+disable diff-test
+Core  x's Commit SHA is: 4fb452589b, dirty: 1
+simv compiled at Oct 27 2026, 21:10:35
+Using simulated 8386560MB RAM
+The image is /team/asc/sun.yingjie/Desktop/vdot/xs-env/nexus-am/apps/vcache_hpm_v2/out/vcache_hpm_v2.bin
+Using simulated 1048576B flash
+CACHE_HPM,ROOF_L1D_8KB,cyc=1184,inst=355,mac=0,B=8192,OI=0.00,MAC_c=0.00,BW_c=6.91,fe=45,be=914,ldst=4,vfq=0,vff=1186,l1ld=514,l1ms=0
+CACHE_HPM,ROOF_L2_48KB,cyc=9976,inst=1955,mac=0,B=49152,OI=0.00,MAC_c=0.00,BW_c=4.92,fe=27,be=8720,ldst=6639,vfq=0,vff=9978,l1ld=6730,l1ms=5960
+CACHE_HPM,IN_L1D_I8_16KB,cyc=2636,inst=1790,mac=16384,B=16896,OI=0.96,MAC_c=6.21,BW_c=6.40,fe=74,be=1502,ldst=1,vfq=2080,vff=2635,l1ld=1298,l1ms=0
+CACHE_HPM,IN_L1D_I4_8KB,cyc=1866,inst=2153,mac=16384,B=8448,OI=1.93,MAC_c=8.78,BW_c=4.52,fe=83,be=689,ldst=0,vfq=1042,vff=1865,l1ld=797,l1ms=0
+CACHE_HPM,SPILL_L2_I8_48KB,cyc=11576,inst=5104,mac=49152,B=50176,OI=0.97,MAC_c=4.24,BW_c=4.33,fe=70,be=8442,ldst=3777,vfq=6170,vff=11575,l1ld=7751,l1ms=6367
+CACHE_HPM,FIT_L1D_I4_24KB,cyc=5780,inst=6264,mac=49152,B=25088,OI=1.95,MAC_c=8.50,BW_c=4.34,fe=66,be=2559,ldst=600,vfq=3102,vff=5779,l1ld=2527,l1ms=302
+VCACHE_HPM_V2 ALL PASS
+Core 0: [32mHIT GOOD TRAP at pc = 0x800008b2
+[0m[35mCore-0 instrCnt = 77,651, cycleCnt = 209,146, IPC = 0.371277
+[0mDIFFTEST WORKLOAD DONE at cycle               209153
+$finish called from file "/team/asc/sun.yingjie/Desktop/vdot/xs-env/XiangShan/difftest/src/test/vsrc/vcs/DifftestEndpoint.sv", line 400.
+$finish at simulation time               418407
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 418407 ns
+CPU Time:    760.120 seconds;       Data structure size:  48.3Mb
+Sun Nov 29 03:19:55 2026

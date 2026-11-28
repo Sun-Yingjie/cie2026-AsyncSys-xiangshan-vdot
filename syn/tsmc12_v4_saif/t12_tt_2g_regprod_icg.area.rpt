@@ -1,0 +1,47 @@
+ 
+****************************************
+Report : area
+Design : VDot64b
+Version: V-2023.12-SP3
+Date   : Sun Nov 29 03:14:16 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    tcbn12ffcplusbwp20p90cpdtt0p8v25c (File: /mnt/TSMC12_rw/12nm_dclib/tcbn12ffcplusbwp20p90cpd_100c/tcbn12ffcplusbwp20p90cpdtt0p8v25c.db)
+    tcbn12ffcplusbwp20p90cpdlvttt0p8v25c (File: /mnt/TSMC12_rw/12nm_dclib/tcbn12ffcplusbwp20p90cpdlvt_100c/tcbn12ffcplusbwp20p90cpdlvttt0p8v25c.db)
+
+Number of ports:                          279
+Number of nets:                          8436
+Number of cells:                         7314
+Number of combinational cells:           6907
+Number of sequential cells:               405
+Number of macros/black boxes:               0
+Number of buf/inv:                       1060
+Number of references:                     179
+
+Combinational area:               2348.559392
+Buf/Inv area:                      115.499520
+Noncombinational area:             362.724483
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                  2711.283875
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area          Local cell area
+                                  ------------------  ---------------------------- 
+Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
+                                  Total      Total    national   national   boxes   Design
+--------------------------------  ---------  -------  ---------  ---------  ------  ------------------------------
+VDot64b                           2711.2839    100.0  2348.5594   360.4435  0.0000  VDot64b
+clk_gate_s1_isInt4_reg               1.1405      0.0     0.0000     1.1405  0.0000  SNPS_CLOCK_GATE_HIGH_VDot64b_0
+clk_gate_s2_reg                      1.1405      0.0     0.0000     1.1405  0.0000  SNPS_CLOCK_GATE_HIGH_VDot64b_1
+--------------------------------  ---------  -------  ---------  ---------  ------  ------------------------------
+Total                                                 2348.5594   362.7245  0.0000
+
+1

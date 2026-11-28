@@ -1,5 +1,22 @@
 --- a/src/main/scala/xiangshan/backend/fu/wrapper/VIMacU.scala
 +++ b/src/main/scala/xiangshan/backend/fu/wrapper/VIMacU.scala
+@@ -4,7 +4,7 @@ import org.chipsalliance.cde.config.Parameters
+ import chisel3._
+ import chisel3.util._
+-import utility.XSError
++import utility.{XSError, XSPerfAccumulate}
+ import xiangshan.backend.fu.FuConfig
+ import xiangshan.backend.fu.vector.Bundles.VSew
+ import xiangshan.backend.fu.vector.utils.VecDataSplitModule
+@@ -13,7 +13,7 @@ import xiangshan.ExceptionNO
+ import yunsuan.VialuFixType
+ import yunsuan.encoding.Opcode.VimacOpcode
+ import yunsuan.encoding.{VdType, Vs1IntType, Vs2IntType}
+ import yunsuan.{OpType, VimacType}
+-import yunsuan.vector.mac.{VIMac64b, VDot64b}
++import yunsuan.vector.mac.{VIMac64b, VDot64bSharedRegProd}
+ 
+ class VIMacSrcTypeModule extends VecSrcTypeModule {
 @@ -34,9 +34,11 @@ class VIMacSrcTypeModule extends VecSrcTypeModule {
    private val vs1Type = Cat(vs1IntType, vsew)
    private val vdType  = Cat( vdIntType, Mux(widen, vsewX2, vsew))
@@ -25,7 +42,7 @@
    private val oldVdSplit  = Module(new VecDataSplitModule(dataWidth, dataWidthOfDataModule))
    private val vimacs = Seq.fill(numVecModule)(Module(new VIMac64b))
 -  private val vdots = Seq.fill(numVecModule)(Module(new VDot64b))
-+  private val vdots = Seq.fill(numVecModule)(Module(new VDot64bSharedPiped))
++  private val vdots = Seq.fill(numVecModule)(Module(new VDot64bSharedRegProd))
    private val mgu = Module(new Mgu(dataWidth))
  
 @@ -101,7 +104,7 @@ class VIMacU(cfg: FuConfig)(implicit p: Parameters) extends VecPipedFuncUnit(cfg
@@ -56,10 +73,18 @@
 +      mod.io.vs2         := Mux(inIsVdot, vs2VecUsed(i), 0.U)
 +      mod.io.oldVd       := Mux(inIsVdot, oldVdVecUsed(i), 0.U)
        mod.io.highHalf    := false.B
-@@ -185,5 +188,6 @@ class VIMacU(cfg: FuConfig)(implicit p: Parameters) extends VecPipedFuncUnit(cfg
+@@ -185,5 +188,15 @@ class VIMacU(cfg: FuConfig)(implicit p: Parameters) extends VecPipedFuncUnit(cfg
    io.out.bits.res.data := mgu.io.out.vd
    io.out.bits.res.vxsat.get := (outVxsat & mgu.io.out.active).orR
 -  io.out.bits.ctrl.exceptionVec.get(ExceptionNO.illegalInstr) := mgu.io.out.illegal
 +  private val outTypeIllegal = RegEnable(RegEnable(typeMod.io.out.illegal, io.in.valid), GatedValidRegNext(io.in.valid))
 +  io.out.bits.ctrl.exceptionVec.get(ExceptionNO.illegalInstr) := mgu.io.out.illegal || outTypeIllegal
++
++  // Dedicated vdot hardware performance counters (runtime precision & gating telemetry)
++  XSPerfAccumulate("vdot_fire_total",         io.in.valid && inIsVdot)
++  XSPerfAccumulate("vdot_fire_int4",          io.in.valid && inIsVdot && (vsew === VSew.e16))
++  XSPerfAccumulate("vdot_fire_int8",          io.in.valid && inIsVdot && (vsew === VSew.e32))
++  XSPerfAccumulate("vdot_fire_int16",         io.in.valid && inIsVdot && (vsew === VSew.e64))
++  XSPerfAccumulate("vdot_vimac_gating_saved", io.in.valid && !inIsVdot)
++  XSPerfAccumulate("vdot_sew8_illegal_trap",  io.in.valid && typeMod.io.out.illegal && inIsVdot)
  }
