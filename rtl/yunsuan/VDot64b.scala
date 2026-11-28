@@ -34,7 +34,11 @@ import yunsuan.util._
  *    不同累加器之间进位互不串扰。
  *  - 无符号元素「高位补 0」，有符号元素「复制符号位」。
  */
-class VDot64b extends Module {
+class VDot64b(onlyMode: Int = -1) extends Module {
+  // onlyMode: -1=三档合一；0=仅 int8；1=仅 int4；2=仅 int16（用于分档面积评估）
+  private val gen8 = onlyMode == -1 || onlyMode == 0
+  private val gen4 = onlyMode == -1 || onlyMode == 1
+  private val gen16 = onlyMode == -1 || onlyMode == 2
   val io = IO(new Bundle {
     val fire = Input(Bool())
     val info = Input(new VIFuInfo)
@@ -91,32 +95,44 @@ class VDot64b extends Module {
   val pre8 = Wire(Vec(2, SInt(32.W)))
   val dot8 = Wire(Vec(2, UInt(32.W)))
   val old8 = Wire(Vec(2, UInt(32.W)))
-  for (grp <- 0 until 2) {
-    val prods = Seq.tabulate(4) { k =>
-      val i = grp * 4 + k
-      wrapn(elem8(io.vs1, i, vs1Sign) * elem8(io.vs2, i, vs2Sign), 32)
+  if (gen8) {
+    for (grp <- 0 until 2) {
+      val prods = Seq.tabulate(4) { k =>
+        val i = grp * 4 + k
+        wrapn(elem8(io.vs1, i, vs1Sign) * elem8(io.vs2, i, vs2Sign), 32)
+      }
+      val dot = wrapn(prods(0) + prods(1) + prods(2) + prods(3), 32)
+      val old = io.oldVd(32 * grp + 31, 32 * grp).asSInt
+      pre8(grp) := wrapn(Mux(io.isMacc, dot + old, dot), 32)
+      dot8(grp) := dot.asUInt
+      old8(grp) := io.oldVd(32 * grp + 31, 32 * grp)
     }
-    val dot = wrapn(prods(0) + prods(1) + prods(2) + prods(3), 32)
-    val old = io.oldVd(32 * grp + 31, 32 * grp).asSInt
-    pre8(grp) := wrapn(Mux(io.isMacc, dot + old, dot), 32)
-    dot8(grp) := dot.asUInt
-    old8(grp) := io.oldVd(32 * grp + 31, 32 * grp)
+  } else {
+    pre8.foreach(_ := 0.S)
+    dot8.foreach(_ := 0.U)
+    old8.foreach(_ := 0.U)
   }
 
   /* ---------- int4：4 组，每组 4 个 int4 -> int16 ---------- */
   val pre4 = Wire(Vec(4, SInt(16.W)))
   val dot4 = Wire(Vec(4, UInt(16.W)))
   val old4 = Wire(Vec(4, UInt(16.W)))
-  for (grp <- 0 until 4) {
-    val prods = Seq.tabulate(4) { k =>
-      val i = grp * 4 + k
-      wrapn(elem4(io.vs1, i, vs1Sign) * elem4(io.vs2, i, vs2Sign), 16)
+  if (gen4) {
+    for (grp <- 0 until 4) {
+      val prods = Seq.tabulate(4) { k =>
+        val i = grp * 4 + k
+        wrapn(elem4(io.vs1, i, vs1Sign) * elem4(io.vs2, i, vs2Sign), 16)
+      }
+      val dot = wrapn(prods(0) + prods(1) + prods(2) + prods(3), 16)
+      val old = io.oldVd(16 * grp + 15, 16 * grp).asSInt
+      pre4(grp) := wrapn(Mux(io.isMacc, dot + old, dot), 16)
+      dot4(grp) := dot.asUInt
+      old4(grp) := io.oldVd(16 * grp + 15, 16 * grp)
     }
-    val dot = wrapn(prods(0) + prods(1) + prods(2) + prods(3), 16)
-    val old = io.oldVd(16 * grp + 15, 16 * grp).asSInt
-    pre4(grp) := wrapn(Mux(io.isMacc, dot + old, dot), 16)
-    dot4(grp) := dot.asUInt
-    old4(grp) := io.oldVd(16 * grp + 15, 16 * grp)
+  } else {
+    pre4.foreach(_ := 0.S)
+    dot4.foreach(_ := 0.U)
+    old4.foreach(_ := 0.U)
   }
 
   /* ---------- int16：1 组，4 个 int16 -> int64 ---------- */
@@ -124,10 +140,12 @@ class VDot64b extends Module {
   val prods16 = Seq.tabulate(4) { k =>
     wrapn(elem16(io.vs1, k, vs1Sign) * elem16(io.vs2, k, vs2Sign), 64)
   }
-  val dot16 = wrapn(prods16(0) + prods16(1) + prods16(2) + prods16(3), 64)
-  val pre16w: SInt = wrapn(Mux(io.isMacc, dot16 + io.oldVd.asSInt, dot16), 64)
+  val dot16 = if (gen16) wrapn(prods16(0) + prods16(1) + prods16(2) + prods16(3), 64)
+              else 0.S(64.W)
+  val pre16w: SInt = if (gen16) wrapn(Mux(io.isMacc, dot16 + io.oldVd.asSInt, dot16), 64)
+                     else 0.S(64.W)
   val dot16w: UInt = dot16.asUInt
-  val old16w: UInt = io.oldVd
+  val old16w: UInt = if (gen16) io.oldVd else 0.U
 
   /* ---------- 按 SEW 选择并打包成 64bit ---------- */
   val pre8Bits = Cat(pre8(1).asUInt, pre8(0).asUInt)
@@ -139,21 +157,37 @@ class VDot64b extends Module {
   val old8Bits = Cat(old8(1), old8(0))
   val old4Bits = Cat(old4(3), old4(2), old4(1), old4(0))
   val old16Bits = old16w
-  val pre = Mux(isInt16, pre16Bits, Mux(isInt4, pre4Bits, pre8Bits))
-  val dotBits = Mux(isInt16, dot16Bits, Mux(isInt4, dot4Bits, dot8Bits))
-  val oldBits = Mux(isInt16, old16Bits, Mux(isInt4, old4Bits, old8Bits))
+  // 单档模式直接固定（elaboration 期），合一模式才按 SEW 动态 Mux
+  val pre = if (onlyMode == 2) pre16Bits else if (onlyMode == 1) pre4Bits
+            else if (onlyMode == 0) pre8Bits
+            else Mux(isInt16, pre16Bits, Mux(isInt4, pre4Bits, pre8Bits))
+  val dotBits = if (onlyMode == 2) dot16Bits else if (onlyMode == 1) dot4Bits
+                else if (onlyMode == 0) dot8Bits
+                else Mux(isInt16, dot16Bits, Mux(isInt4, dot4Bits, dot8Bits))
+  val oldBits = if (onlyMode == 2) old16Bits else if (onlyMode == 1) old4Bits
+                else if (onlyMode == 0) old8Bits
+                else Mux(isInt16, old16Bits, Mux(isInt4, old4Bits, old8Bits))
 
   /* ---------- 两级流水（与 VIMac64b 的 wallaceOut_mid_reg / walOut 对齐） ---------- */
   val fireS1 = GatedValidRegNext(io.fire)
   val s1 = RegEnable(pre, io.fire)
   val s2 = RegEnable(s1, fireS1)
-  val dotS2 = RegEnable(RegEnable(dotBits, io.fire), fireS1)
-  val oldS2 = RegEnable(RegEnable(oldBits, io.fire), fireS1)
-  val maccS2 = RegEnable(RegEnable(io.isMacc, io.fire), fireS1)
+  // debug 观测寄存器：仅合一（treadle 单测）需要，单档面积评估时不生成
+  val dotS2 = if (onlyMode < 0) RegEnable(RegEnable(dotBits, io.fire), fireS1) else 0.U
+  val oldS2 = if (onlyMode < 0) RegEnable(RegEnable(oldBits, io.fire), fireS1) else 0.U
+  val maccS2 = if (onlyMode < 0) RegEnable(RegEnable(io.isMacc, io.fire), fireS1) else 0.B
 
   io.vd := s2
-  io.dbgDotS2 := dotS2
-  io.dbgOldS2 := oldS2
-  io.dbgAcc := s2
-  io.dbgMaccS2 := maccS2
+  if (onlyMode >= 0) {
+    // 面积评估：不接 debug 观测点，让 DC 优化掉 dotS2/oldS2 等额外寄存器
+    io.dbgDotS2 := 0.U
+    io.dbgOldS2 := 0.U
+    io.dbgAcc := 0.U
+    io.dbgMaccS2 := 0.B
+  } else {
+    io.dbgDotS2 := dotS2
+    io.dbgOldS2 := oldS2
+    io.dbgAcc := s2
+    io.dbgMaccS2 := maccS2
+  }
 }
